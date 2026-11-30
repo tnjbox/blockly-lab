@@ -13424,7 +13424,7 @@ TASA 國家太空中心預計在特定的軌道高度上，沿著預定路徑佈
 200
 3`,expectedOutput:`0`,output:`0`,score:30}],difficulty:`L4`,difficultyLabel:`L4｜精熟`,starterXml:``,hints:[`沿著固定長度的路徑，依固定間隔決定哪些路段要佈署，計算方式偏向區間/除法規則的應用，當作區間概念的延伸練習。`],extension:!0,sourceCourse:`M2-08-GraphAdvanced`,sourceDifficulty:`L4`},{id:`W5-06`,title:`【延伸】山區備援工程`,description:`颱風季將至，市府要在山區架設備援通訊設備。現有的基地台連線關係是一棵樹狀結構，編號 1 為主控站，每條連線代表「上級站 → 下級站」。你需要完成三個計算：
 (1) 風險層數：從 1 號站走到最遠的下級站，最多會經過幾條連線（最大層數）。
-(2) 纜線切段：你有 P 條纜線，每條長度為整數。你要把纜線切成「等長」的小段（長度為 L，且 L 必須是正整數），每條纜線最多可切出 ⌊纜線長度 ÷ L⌋ 段，且不能拼接。
+(2) 纜線切段：你有 P 條纜線，每條長度為整數。你要選定一個小段長度 L（L 必須是正整數），從每條纜線上切下長度剛好為 L 的小段，每條纜線切最後可能會有剩，剩下不到 L 的部分直接捨棄，也不能和其他纜線的剩料拼接。所以一條纜線可以切出的段數，是「纜線長度 ÷ L」的商，例如長度 12 的纜線、L＝5 時可切出 2 段，剩下的 2 捨棄。
 你需要至少「最大層數」段小纜線來完成架設，請找出最大的 L。
 （題目保證：當 L=1 時一定切得出足夠段數。）
 (3) 攀登方式：工程人員要爬上「最大層數」階的梯子，每一步可以爬 1 階或 2 階。請計算走到頂端共有幾種不同走法`,inputDescription:`第一行：兩個整數 N P（基地台數量、纜線數量）。
@@ -13436,10 +13436,10 @@ TASA 國家太空中心預計在特定的軌道高度上，沿著預定路徑佈
 第四行：P 個整數，代表每條纜線長度。`,outputDescription:`輸出三個整數（以半形空白分隔）：最大層數 最大L 走法數`,requiresGreenFlag:!0,examples:[{input:`3 2
 1 2
 2 3
-10 10`,output:`2 10 2`,explanation:`最大層數=2；最大L=10；走法數=2。`},{input:`5 3
+10 10`,output:`2 10 2`,explanation:`最大層數＝2（1→2→3）。需要 2 段：L＝10 時兩條纜線各切出 1 段，共 2 段；L＝11 就切不出來，所以最大 L＝10。爬 2 階有「1＋1」「2」兩種走法。`},{input:`5 3
 1 1 1 1
 2 3 4 5
-5 6 7`,output:`1 7 1`,explanation:`最大層數=1；最大L=7；走法數=1。`}],testCases:[{input:`3 2
+5 6 7`,output:`1 7 1`,explanation:`最大層數＝1。只需要 1 段：L＝7 時，長度 5、6 的纜線不到 7，一段都切不出來（整條捨棄），長度 7 的切出 1 段，已經夠用；L＝8 就一段都切不出來，所以最大 L＝7。爬 1 階只有 1 種走法。`}],testCases:[{input:`3 2
 1 2
 2 3
 10 10`,expectedOutput:`2 10 2`,output:`2 10 2`,score:10},{input:`5 3
@@ -25349,7 +25349,7 @@ TASA 國家太空中心預計在特定的軌道高度上，沿著預定路徑佈
   <block type="event_whenflagclicked" x="40" y="40"><next><block type="interaction_ask_and_wait"><value name="TEXT"><block type="text"><field name="TEXT">請輸入L</field></block></value><next><block type="variables_set"><field name="VAR" id="v_l">L</field><value name="VALUE"><block type="interaction_answer"></block></value><next><block type="interaction_ask_and_wait"><value name="TEXT"><block type="text"><field name="TEXT">請輸入D</field></block></value><next><block type="variables_set"><field name="VAR" id="v_d">D</field><value name="VALUE"><block type="interaction_answer"></block></value><next><block type="interaction_ask_and_wait"><value name="TEXT"><block type="text"><field name="TEXT">請輸入M</field></block></value><next><block type="variables_set"><field name="VAR" id="v_m2">M</field><value name="VALUE"><block type="interaction_answer"></block></value><next><block type="variables_set"><field name="VAR" id="v_n2">n</field><value name="VALUE"><block type="math_round"><field name="OP">ROUNDDOWN</field><value name="NUM"><block type="math_arithmetic"><field name="OP">DIVIDE</field><value name="A"><block type="variables_get"><field name="VAR" id="v_l">L</field></block></value><value name="B"><block type="variables_get"><field name="VAR" id="v_d">D</field></block></value></block></value></block></value><next><block type="interaction_say"><value name="TEXT"><block type="logic_ternary"><value name="IF"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="v_m2">M</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value><value name="THEN"><block type="math_arithmetic"><field name="OP">ADD</field><value name="A"><block type="variables_get"><field name="VAR" id="v_n2">n</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value><value name="ELSE"><block type="logic_ternary"><value name="IF"><block type="logic_compare"><field name="OP">EQ</field><value name="A"><block type="variables_get"><field name="VAR" id="v_m2">M</field></block></value><value name="B"><block type="math_number"><field name="NUM">3</field></block></value></block></value><value name="THEN"><block type="logic_ternary"><value name="IF"><block type="logic_compare"><field name="OP">GTE</field><value name="A"><block type="math_arithmetic"><field name="OP">MINUS</field><value name="A"><block type="variables_get"><field name="VAR" id="v_n2">n</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value><value name="B"><block type="math_number"><field name="NUM">0</field></block></value></block></value><value name="THEN"><block type="math_arithmetic"><field name="OP">MINUS</field><value name="A"><block type="variables_get"><field name="VAR" id="v_n2">n</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value><value name="ELSE"><block type="math_number"><field name="NUM">0</field></block></value></block></value><value name="ELSE"><block type="variables_get"><field name="VAR" id="v_n2">n</field></block></value></block></value></block></value></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block></next></block>
 </xml>`},{id:`W5-06`,title:`山區備援工程`,description:`颱風季將至，市府要在山區架設備援通訊設備。現有的基地台連線關係是一棵樹狀結構，編號 1 為主控站，每條連線代表「上級站 → 下級站」。你需要完成三個計算：
 (1) 風險層數：從 1 號站走到最遠的下級站，最多會經過幾條連線（最大層數）。
-(2) 纜線切段：你有 P 條纜線，每條長度為整數。你要把纜線切成「等長」的小段（長度為 L，且 L 必須是正整數），每條纜線最多可切出 ⌊纜線長度 ÷ L⌋ 段，且不能拼接。
+(2) 纜線切段：你有 P 條纜線，每條長度為整數。你要選定一個小段長度 L（L 必須是正整數），從每條纜線上切下長度剛好為 L 的小段，每條纜線切最後可能會有剩，剩下不到 L 的部分直接捨棄，也不能和其他纜線的剩料拼接。所以一條纜線可以切出的段數，是「纜線長度 ÷ L」的商，例如長度 12 的纜線、L＝5 時可切出 2 段，剩下的 2 捨棄。
 你需要至少「最大層數」段小纜線來完成架設，請找出最大的 L。
 （題目保證：當 L=1 時一定切得出足夠段數。）
 (3) 攀登方式：工程人員要爬上「最大層數」階的梯子，每一步可以爬 1 階或 2 階。請計算走到頂端共有幾種不同走法`,inputDescription:`第一行：兩個整數 N P（基地台數量、纜線數量）。
@@ -25361,10 +25361,10 @@ TASA 國家太空中心預計在特定的軌道高度上，沿著預定路徑佈
 第四行：P 個整數，代表每條纜線長度。`,outputDescription:`輸出三個整數（以半形空白分隔）：最大層數 最大L 走法數`,requiresGreenFlag:!0,examples:[{input:`3 2
 1 2
 2 3
-10 10`,output:`2 10 2`,explanation:`最大層數=2；最大L=10；走法數=2。`},{input:`5 3
+10 10`,output:`2 10 2`,explanation:`最大層數＝2（1→2→3）。需要 2 段：L＝10 時兩條纜線各切出 1 段，共 2 段；L＝11 就切不出來，所以最大 L＝10。爬 2 階有「1＋1」「2」兩種走法。`},{input:`5 3
 1 1 1 1
 2 3 4 5
-5 6 7`,output:`1 7 1`,explanation:`最大層數=1；最大L=7；走法數=1。`}],testCases:[{input:`3 2
+5 6 7`,output:`1 7 1`,explanation:`最大層數＝1。只需要 1 段：L＝7 時，長度 5、6 的纜線不到 7，一段都切不出來（整條捨棄），長度 7 的切出 1 段，已經夠用；L＝8 就一段都切不出來，所以最大 L＝7。爬 1 階只有 1 種走法。`}],testCases:[{input:`3 2
 1 2
 2 3
 10 10`,expectedOutput:`2 10 2`,output:`2 10 2`,score:10},{input:`5 3
