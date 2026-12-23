@@ -1,3 +1,5 @@
+import { fetchRemoteCourse } from '../lib/remote-course.js';
+
 const courseModules = import.meta.glob(['./*.js', '!./index.js', '!./smartring-tasks.js'], {
   eager: true,
 });
@@ -102,6 +104,13 @@ export const courseGroups = buildCourseGroups();
 
 export function getCourseGroup(code) {
   return courseGroups[normalizeCourseCode(code)] || null;
+}
+
+// 外部題目（私有 repo 經 Worker 載入，見 src/lib/remote-course.js），整理成和已上架課程相同的格式
+export async function getRemoteCourseGroup(code) {
+  const normalized = normalizeCourseCode(code);
+  const raw = await fetchRemoteCourse(normalized);
+  return raw ? normalizeCourseGroup(raw, normalized) : null;
 }
 
 export function getAvailableCourseGroupCodes() {
